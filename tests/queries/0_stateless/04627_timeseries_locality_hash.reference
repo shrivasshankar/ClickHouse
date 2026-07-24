@@ -1,8 +1,8 @@
 samples inner table columns:
-locality_hash	UInt64		
-id	UUID		
-timestamp	DateTime64(3)		
-value	Float64		
+locality_hash	UInt64			
+id	UUID			
+timestamp	DateTime64(3)			CODEC(DoubleDelta, ZSTD(1))
+value	Float64			CODEC(Gorilla(8), ZSTD(1))
 samples inner table engine:
 MergeTree ORDER BY (locality_hash, id, timestamp) SETTINGS index_granularity = 32768
 tags inner table locality_hash column:

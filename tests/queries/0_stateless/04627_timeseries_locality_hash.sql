@@ -15,7 +15,7 @@ DROP TABLE IF EXISTS ts_locality;
 CREATE TABLE ts_locality ENGINE = TimeSeries;
 
 SELECT 'samples inner table columns:';
-SELECT name, type, default_kind, default_expression FROM system.columns
+SELECT name, type, default_kind, default_expression, compression_codec FROM system.columns
 WHERE database = currentDatabase() AND table LIKE '.inner_id.samples.%' ORDER BY position;
 
 SELECT 'samples inner table engine:';
